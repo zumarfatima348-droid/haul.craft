@@ -8,7 +8,7 @@
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
 body{background:#FDF2E9;color:#3F2A1D;padding:20px}
 .menu{background:#FFE8D6;padding:15px;border-radius:12px;border:2px solid #EA580C;text-align:center;margin-bottom:20px}
-.menu a{color:#C2410C;text-decoration:none;font-weight:bold;margin:0 15px;font-size:18px}
+.menu a{color:#C2410C;text-decoration:none;font-weight:bold;margin:0 12px;font-size:17px}
 h1{color:#C2410C;text-align:center}
 .box{background:#FFF7ED;padding:20px;border-radius:16px;border:2px solid #FDBA74;margin:20px auto;max-width:600px}
 .box h2{color:#C2410C;text-align:center;margin-bottom:15px}
@@ -20,88 +20,27 @@ button{width:100%;padding:14px;background:#EA580C;color:#FFF7ED;border:none;bord
 </style>
 </head>
 <body>
-
-<div class="menu">
-<a href="index.html">Home</a>
-<a href="planner.html">Planner</a>
-<a href="registration.html">Registration</a>
-</div>
-
+<div class="menu"><a href="index.html">Home</a><a href="planner.html">Planner</a><a href="registration.html">Registration</a></div>
 <h1>📝 Registration</h1>
-
 <div class="box">
 <h2>Create Your Account</h2>
-
-<label>Full Name</label>
-<input id="name" placeholder="Your full name">
-
-<label>Phone Number</label>
-<input id="phone" placeholder="03XX-XXXXXXX">
-
-<label>Email Address</label>
-<input id="email" placeholder="Your email">
-
-<label>City</label>
-<input id="city" placeholder="Lahore">
-
+<label>Full Name</label><input id="name" placeholder="Your full name">
+<label>Phone Number</label><input id="phone" placeholder="03XX-XXXXXXX">
+<label>Email Address</label><input id="email" placeholder="Your email">
+<label>City</label><input id="city" placeholder="Lahore">
 <label>Select Vehicle</label>
-<select id="veh">
-<option>Mini Truck 1 Ton</option>
-<option selected>Medium Truck 5 Ton</option>
-<option>Heavy Truck 10 Ton</option>
-<option>Container Truck 20 Ton</option>
-<option>Water Tanker</option>
-<option>Oil Tanker</option>
-<option>Pickup Truck</option>
-</select>
-
-<label>Address</label>
-<input id="addr" placeholder="Your address">
-
+<select id="veh"><option>Mini Truck 1 Ton</option><option selected>Medium Truck 5 Ton</option><option>Heavy Truck 10 Ton</option><option>Container Truck 20 Ton</option></select>
+<label>Address</label><input id="addr" placeholder="Your address">
 <button onclick="reg()">Register Now</button>
 <div id="msg"></div>
 </div>
-
 <div class="box">
 <h2>💬 Comments</h2>
-<label>Your Name</label>
-<input id="cname" placeholder="Your name">
-<label>Your Comment</label>
-<input id="ctext" placeholder="Write your comment">
+<label>Your Name</label><input id="cname" placeholder="Your name">
+<label>Your Comment</label><input id="ctext" placeholder="Write your comment">
 <button onclick="addComment()">Post Comment</button>
 <div id="clist">No comments yet</div>
 </div>
-
-<script>
-function reg(){
-let n=document.getElementById('name').value;
-let ph=document.getElementById('phone').value;
-let em=document.getElementById('email').value;
-let ct=document.getElementById('city').value;
-let v=document.getElementById('veh').value;
-let m=document.getElementById('msg');
-m.style.display="block";
-if(!n||!ph||!em||!ct){
-m.innerHTML="Name, Phone, Email and City are required!";
-m.style.color="#C2410C";
-}else{
-m.innerHTML="✅ Success!<br>Name: "+n+"<br>Phone: "+ph+"<br>Email: "+em+"<br>City: "+ct+"<br>Vehicle: "+v+"<br>Registered Successfully!";
-m.style.color="#15803D";
-}
-}
-let comments=[];
-function addComment(){
-let n=document.getElementById('cname').value;
-let t=document.getElementById('ctext').value;
-if(!n||!t){alert("Name and Comment required");return;}
-comments.push(n+": "+t);
-let html="";
-for(let i=0;i<comments.length;i++){html+="💬 "+comments[i]+"<br>";}
-document.getElementById('clist').innerHTML=html;
-document.getElementById('cname').value="";
-document.getElementById('ctext').value="";
-}
-</script>
-
+<script src="registration.js"></script>
 </body>
 </html>
