@@ -1,10 +1,10 @@
 const records = [
-  {id:1, name:"Bedroom Boxes", category:"Boxes", price:800, capacity:6, description:"Bedroom ke liye boxes"},
-  {id:2, name:"Kitchen Boxes", category:"Boxes", price:800, capacity:6, description:"Kitchen ke liye boxes"},
-  {id:3, name:"Living Room Boxes", category:"Boxes", price:1000, capacity:5, description:"Living room ke liye boxes"},
-  {id:4, name:"Office Boxes", category:"Boxes", price:1000, capacity:5, description:"Office ke liye boxes"},
-  {id:5, name:"Small Truck", category:"Truck", price:5000, capacity:3, description:"Small truck"},
-  {id:6, name:"Large Truck", category:"Truck", price:10000, capacity:2, description:"Large truck"},
-  {id:7, name:"Packing Service", category:"Service", price:2000, capacity:5, description:"Packing service"},
-  {id:8, name:"Loading Service", category:"Service", price:1500, capacity:5, description:"Loading service"}
+  {id:1, name:"Mini Truck 1 Ton", category:"Mini Trucks", price:3000, capacity:6, description:"Perfect for studio or 1BHK shifting.", img:"https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?w=800"},
+  {id:2, name:"Mini Truck 1.5 Ton", category:"Mini Trucks", price:4500, capacity:5, description:"Good for 2BHK shifting.", img:"https://images.unsplash.com/photo-1519003722824-194d4455a60c?w=800"},
+  {id:3, name:"Large Truck 3 Ton", category:"Trucks", price:8000, capacity:4, description:"Big truck for full house.", img:"https://images.unsplash.com/photo-1591768793355-74d04bb660fe?w=800"},
+  {id:4, name:"Large Truck 5 Ton", category:"Trucks", price:12000, capacity:3, description:"Very big truck for office shifting.", img:"https://images.unsplash.com/photo-1578575437130-527eed3abbec?w=800"},
+  {id:5, name:"Small Box Pack", category:"Boxes", price:500, capacity:10, description:"Small box for books and clothes.", img:"https://images.unsplash.com/photo-1600518464441-9306b8f1f8b5?w=800"},
+  {id:6, name:"Medium Box Pack", category:"Boxes", price:800, capacity:8, description:"Medium box for kitchen items.", img:"https://images.unsplash.com/photo-1553413077-190dd305871c?w=800"},
+  {id:7, name:"Packing Service", category:"Service", price:2000, capacity:5, description:"Full packing service by team.", img:"https://images.unsplash.com/photo-1600725935165-8284e0e0e0e0?w=800"},
+  {id:8, name:"Loading Service", category:"Service", price:1500, capacity:5, description:"Loading and unloading help.", img:"https://images.unsplash.com/photo-1587293852726-70cdb56c2866?w=800"}
 ];
