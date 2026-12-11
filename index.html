@@ -3,30 +3,80 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>HaulCraft | Home</title>
-<link rel="stylesheet" href="style.css">
-<script src="data.js"></script>
+<title>HAULCraft - Home</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#FDF2E9;color:#3F2A1D;padding:20px}
+.menu{background:#FFE8D6;padding:15px;border-radius:12px;border:2px solid #EA580C;text-align:center;margin-bottom:20px}
+.menu a{color:#C2410C;text-decoration:none;font-weight:bold;margin:0 15px;font-size:18px}
+h1{color:#C2410C;text-align:center;font-size:34px}
+.sub{text-align:center;color:#7C4A2D;margin:10px 0 20px}
+.top{background:#FFE8D6;padding:15px;border-radius:12px;border:2px solid #EA580C;max-width:900px;margin:20px auto;text-align:center;line-height:1.8}
+.top b{color:#15803D}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;max-width:1000px;margin:20px auto}
+.card{background:#FFF7ED;border:2px solid #FDBA74;border-radius:16px;overflow:hidden}
+.card img{width:100%;height:180px;object-fit:cover;background:#FED7AA;display:block}
+.card div{padding:15px;line-height:1.7}
+.card h3{color:#C2410C;margin-bottom:8px}
+.card p{color:#5C3D2E;font-size:14px}
+.price{color:#15803D;font-weight:bold}
+.minmax{background:#FFEDD5;padding:10px;border-radius:10px;margin-top:10px;font-size:14px}
+</style>
 </head>
 <body>
-<header class="site-header"><div class="brand"><h1>HAUL<span>CRAFT</span></h1></div>
-<nav class="main-nav"><a href="index.html">HOME</a><a href="planner.html">PLANNER</a><a href="registration.html">JOIN US</a></nav></header>
-<main>
-<section class="hero">
-<p class="eyebrow">THE BUSINESS BEHIND THE MILES</p>
-<h2>Every Mile Has a Mastermind.</h2>
-<p>Select courses, calculate price and check your budget.</p>
-<button onclick="alert('Welcome to HaulCraft! Go to planner page.')">Welcome Message</button>
-<a href="planner.html" class="btn">OPEN PLANNER</a>
-</section>
-<section class="registration-page">
-<h2>Course Summary</h2>
-<p id="summary">Loading...</p>
-</section>
-</main>
-<footer class="site-footer"><p>HAULCRAFT | Luqman Arshad FA24-BSCS-262</p><p>&copy; 2026 HaulCraft</p></footer>
-<script>
-let prices = courses.map(function(c){ return c.price; });
-document.getElementById('summary').textContent = 'Total Courses: ' + courses.length + ' | Lowest Price: PKR ' + Math.min(...prices) + ' | Highest Price: PKR ' + Math.max(...prices);
-</script>
+<div class="menu"><a href="index.html">Home</a><a href="planner.html">Planner</a><a href="register.html">Registration</a></div>
+<h1>🚚 HAULCraft</h1>
+<p class="sub">Pakistan Truck Booking - All 9 Trucks</p>
+<div class="top"><b>Total Trucks:</b> 9 | <b>Total Capacity:</b> 112 Ton<br><b>Min Price:</b> Rs 80/km | <b>Max Price:</b> Rs 350/km<br><b>Record:</b> 500+ Bookings | <b>All Pakistan Delivery</b></div>
+
+<div class="grid">
+
+<div class="card">
+<img src="https://picsum.photos/seed/truck1/600/400">
+<div><h3>1. Mini Truck</h3><p>Capacity: 1 Ton<br>Best for small shifting</p><div class="minmax">Min: <span class="price">Rs 80/km</span><br>Max: <span class="price">Rs 120/km</span><br>Total Record: 120 Trips</div></div>
+</div>
+
+<div class="card">
+<img src="https://picsum.photos/seed/truck2/600/400">
+<div><h3>2. Medium Truck</h3><p>Capacity: 5 Ton<br>Best for home shifting</p><div class="minmax">Min: <span class="price">Rs 150/km</span><br>Max: <span class="price">Rs 200/km</span><br>Total Record: 200 Trips</div></div>
+</div>
+
+<div class="card">
+<img src="https://picsum.photos/seed/truck3/600/400">
+<div><h3>3. Heavy Truck</h3><p>Capacity: 10 Ton<br>Best for heavy load</p><div class="minmax">Min: <span class="price">Rs 230/km</span><br>Max: <span class="price">Rs 280/km</span><br>Total Record: 150 Trips</div></div>
+</div>
+
+<div class="card">
+<img src="https://picsum.photos/seed/truck4/600/400">
+<div><h3>4. Container Truck</h3><p>Capacity: 20 Ton<br>Best for long distance</p><div class="minmax">Min: <span class="price">Rs 300/km</span><br>Max: <span class="price">Rs 350/km</span><br>Total Record: 90 Trips</div></div>
+</div>
+
+<div class="card">
+<img src="https://picsum.photos/seed/truck5/600/400">
+<div><h3>5. Flatbed Truck</h3><p>Capacity: 15 Ton<br>For machinery</p><div class="minmax">Min: <span class="price">Rs 250/km</span><br>Max: <span class="price">Rs 300/km</span><br>Total Record: 60 Trips</div></div>
+</div>
+
+<div class="card">
+<img src="https://picsum.photos/seed/truck6/600/400">
+<div><h3>6. Water Tanker</h3><p>Capacity: 5000 Litre<br>For water supply</p><div class="minmax">Min: <span class="price">Rs 100/km</span><br>Max: <span class="price">Rs 150/km</span><br>Total Record: 80 Trips</div></div>
+</div>
+
+<div class="card">
+<img src="https://picsum.photos/seed/truck7/600/400">
+<div><h3>7. Oil Tanker</h3><p>Capacity: 10000 Litre<br>For oil / diesel</p><div class="minmax">Min: <span class="price">Rs 280/km</span><br>Max: <span class="price">Rs 330/km</span><br>Total Record: 40 Trips</div></div>
+</div>
+
+<div class="card">
+<img src="https://picsum.photos/seed/truck8/600/400">
+<div><h3>8. Refrigerated Truck</h3><p>Capacity: 8 Ton<br>For cold items</p><div class="minmax">Min: <span class="price">Rs 260/km</span><br>Max: <span class="price">Rs 310/km</span><br>Total Record: 35 Trips</div></div>
+</div>
+
+<div class="card">
+<img src="https://picsum.photos/seed/truck9/600/400">
+<div><h3>9. Pickup Truck</h3><p>Capacity: 1.5 Ton<br>For small delivery</p><div class="minmax">Min: <span class="price">Rs 90/km</span><br>Max: <span class="price">Rs 140/km</span><br>Total Record: 110 Trips</div></div>
+</div>
+
+</div>
+<p style="text-align:center;color:#C2410C;font-weight:bold">Total Record: 9 Trucks | 885 Trips | All Pakistan</p>
 </body>
 </html>
