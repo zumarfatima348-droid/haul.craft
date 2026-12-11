@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HaulCraft | Home</title>
+<link rel="stylesheet" href="style.css">
+<script src="data.js"></script>
+</head>
+<body>
+<header class="site-header"><div class="brand"><h1>HAUL<span>CRAFT</span></h1></div>
+<nav class="main-nav"><a href="index.html">HOME</a><a href="planner.html">PLANNER</a><a href="registration.html">JOIN US</a></nav></header>
+<main>
+<section class="hero">
+<p class="eyebrow">THE BUSINESS BEHIND THE MILES</p>
+<h2>Every Mile Has a Mastermind.</h2>
+<p>Select courses, calculate price and check your budget.</p>
+<button onclick="alert('Welcome to HaulCraft! Go to planner page.')">Welcome Message</button>
+<a href="planner.html" class="btn">OPEN PLANNER</a>
+</section>
+<section class="registration-page">
+<h2>Course Summary</h2>
+<p id="summary">Loading...</p>
+</section>
+</main>
+<footer class="site-footer"><p>HAULCRAFT | Luqman Arshad FA24-BSCS-262</p><p>&copy; 2026 HaulCraft</p></footer>
+<script>
+let prices = courses.map(function(c){ return c.price; });
+document.getElementById('summary').textContent = 'Total Courses: ' + courses.length + ' | Lowest Price: PKR ' + Math.min(...prices) + ' | Highest Price: PKR ' + Math.max(...prices);
+</script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Planner | HaulCraft</title>
+<link rel="stylesheet" href="style.css">
+<script src="data.js"></script>
+</head>
+<body>
+<header class="site-header"><div class="brand"><h1>HAUL<span>CRAFT</span></h1></div>
+<nav class="main-nav"><a href="index.html">HOME</a><a href="planner.html">PLANNER</a><a href="registration.html">JOIN US</a></nav></header>
+<main class="registration-page">
+<h2>Training Planner</h2>
+<p>7% discount on 3 or more items | Max quantity 4 | Service PKR 140</p>
+<input type="text" id="search" placeholder="Search by name...">
+<select id="filter"><option value="">All</option><option>Training</option><option>Communication</option><option>Planning</option></select>
+<button onclick="showList()">Show All</button>
+<div id="list"></div>
+<h3>Your Plan</h3>
+<div id="plan">Nothing selected yet</div>
+<br><label>Budget: <input type="number" id="budget"></label>
+<button onclick="checkBudget()">Check Budget</button>
+<p id="budgetMsg"></p>
+<button onclick="clearPlan()">Clear Plan</button>
+<div id="out"></div>
+</main>
+<script src="planner.js"></script>
+</body>
+</html>
