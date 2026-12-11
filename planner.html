@@ -4,62 +4,51 @@
 <meta charset="UTF-8">
 <title>HaulCraft | Planner</title>
 </head>
-<body style="font-family:Arial; margin:0; background:#FFF7ED;">
-<div style="background:#FFE8D6; padding:12px 20px; text-align:center; border-bottom:3px solid #EA580C;">
-<b style="color:#C2410C; font-size:20px; font-weight:bold;">Home &nbsp;&nbsp;&nbsp; Planner &nbsp;&nbsp;&nbsp; Registration</b>
+<body style="font-family:Arial; margin:0; background:#E6F7EE;">
+<div style="background:#0B4F3A; color:white; padding:12px 20px; display:flex; justify-content:space-between;">
+<b style="font-size:20px;">🚚 HaulCraft</b>
+<span><b>Home &nbsp; Planner &nbsp; Registration</b></span>
 </div>
 
-<div style="max-width:650px; margin:20px auto; padding:10px;">
-<h1 style="color:#C2410C; font-weight:bold; text-align:center;">🚚 Truck Planner</h1>
-<p style="color:#C2410C; font-weight:bold; text-align:center;">Plan your move, box by box.</p>
+<div style="max-width:900px; margin:auto; padding:15px;">
+<h1 style="color:#0B4F3A; font-weight:bold; text-align:center;">Truck Planner</h1>
 
-<div style="background:#FFF7ED; border:3px solid #FDBA74; border-radius:20px; padding:20px;">
-<h2 style="color:#C2410C; font-weight:bold;">Search</h2>
-<input id="search" placeholder="Search by name..." style="width:100%; padding:12px; font-weight:bold; border:2px solid #FDBA74; border-radius:12px; background:#FFEDD5; box-sizing:border-box;"><br><br>
-
-<label style="font-weight:bold; color:#C2410C;">Category:</label><br>
-<select id="catFilter" style="width:100%; padding:12px; font-weight:bold; border:2px solid #FDBA74; border-radius:12px; background:#FFEDD5; box-sizing:border-box;">
+<div style="display:flex; gap:8px; flex-wrap:wrap;">
+<input id="search" placeholder="Search truck..." style="flex:2; padding:12px; border:2px solid #A8E6C5; border-radius:12px; font-weight:bold;">
+<select id="catFilter" style="flex:1; padding:12px; border:2px solid #A8E6C5; border-radius:12px; font-weight:bold;">
 <option value="">All</option>
+<option>Mini Trucks</option>
+<option>Trucks</option>
 <option>Boxes</option>
-<option>Truck</option>
 <option>Service</option>
-</select><br><br>
+</select>
+<select id="sort" style="flex:1; padding:12px; border:2px solid #A8E6C5; border-radius:12px; font-weight:bold;">
+<option value="">Sort: None</option>
+<option value="low">Price: Low to High</option>
+<option value="high">Price: High to Low</option>
+<option value="name">Name: A to Z</option>
+</select>
+<button id="restoreBtn" style="padding:12px 20px; background:white; color:#0B4F3A; font-weight:bold; border:2px solid #0B4F3A; border-radius:25px;">Restore</button>
+<button id="clearBtn" style="padding:12px 20px; background:white; color:#0B4F3A; font-weight:bold; border:2px solid #0B4F3A; border-radius:25px;">Clear Planner</button>
+</div>
 
-<button id="restoreBtn" style="width:100%; padding:12px; background:#0B4F3A; color:white; font-weight:bold; border:none; border-radius:12px;">Restore Full List</button>
+<div id="list" style="display:grid; grid-template-columns:1fr 1fr; gap:15px; margin-top:20px;"></div>
 
-<h2 style="color:#C2410C; font-weight:bold;">Boxes</h2>
-<div id="list"></div>
-
-<button onclick="addBox()" style="width:100%; padding:15px; background:#EA580C; color:white; font-weight:bold; border:none; border-radius:12px; font-size:18px; margin-top:10px;">+ Add Box</button>
-<button onclick="addTemplate()" style="width:100%; padding:15px; background:#0B4F3A; color:white; font-weight:bold; border:none; border-radius:12px; font-size:18px; margin-top:10px;">Add Box From Template</button>
-
-<h2 style="color:#C2410C; font-weight:bold;">Your Plan</h2>
+<div style="background:white; border:2px solid #A8E6C5; border-radius:15px; padding:20px; margin-top:20px;">
+<h2 style="color:#0B4F3A; font-weight:bold;">Your Plan</h2>
 <div id="planList"></div>
-
-<p id="subtotal" style="font-weight:bold; color:#C2410C;">Subtotal: PKR 0.00</p>
-<p id="discount" style="font-weight:bold; color:#C2410C;">Discount: PKR 0.00</p>
-<p id="charge" style="font-weight:bold; color:#C2410C;">Service Charge: PKR 0.00</p>
-<p id="total" style="font-weight:bold; color:#C2410C; font-size:18px;">Final Total: PKR 0.00</p>
-<p id="countItems" style="font-weight:bold; color:#C2410C;">Distinct Items: 0</p>
-
-<label style="font-weight:bold; color:#C2410C;">Your Budget:</label><br>
-<input id="budget" placeholder="Enter budget" style="width:100%; padding:12px; font-weight:bold; border:2px solid #FDBA74; border-radius:12px; background:#FFEDD5; box-sizing:border-box;"><br>
+<p id="subtotal" style="font-weight:bold; color:#0B4F3A;">Subtotal: PKR 0.00</p>
+<p id="discount" style="font-weight:bold; color:#0B4F3A;">Discount: PKR 0.00</p>
+<p id="charge" style="font-weight:bold; color:#0B4F3A;">Service Charge: PKR 0.00</p>
+<p id="total" style="font-weight:bold; color:#0B4F3A; font-size:18px;">Final Total: PKR 0.00</p>
+<p id="countItems" style="font-weight:bold; color:#0B4F3A;">Distinct Items: 0</p>
+<label style="font-weight:bold; color:#0B4F3A;">Your Budget:</label><br>
+<input id="budget" placeholder="Enter budget" style="width:100%; padding:12px; border:2px solid #A8E6C5; border-radius:12px; font-weight:bold; box-sizing:border-box;"><br>
 <p id="budgetResult" style="font-weight:bold;"></p>
-
-<button id="clearBtn" style="width:100%; padding:15px; background:#EA580C; color:white; font-weight:bold; border:none; border-radius:12px; font-size:16px;">Clear Plan</button>
 </div>
 </div>
 
 <script src="data.js"></script>
 <script src="planner.js"></script>
-<script>
-function addBox(){
-var n=prompt('Box ka naam likho');
-if(n){records.push({id:records.length+1,name:n,category:'Boxes',price:800,capacity:5,description:n}); showList(records);}
-}
-function addTemplate(){
-records.push({id:records.length+1,name:'New Room Boxes',category:'Boxes',price:800,capacity:5,description:'New room boxes'}); showList(records);
-}
-</script>
 </body>
 </html>
