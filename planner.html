@@ -7,12 +7,14 @@
 <body style="font-family:Arial; margin:0; background:#E6F7EE;">
 <div style="background:#0B4F3A; color:white; padding:12px 20px; display:flex; justify-content:space-between;">
 <b style="font-size:20px;">🚚 HaulCraft</b>
-<span><b>Home &nbsp; Planner &nbsp; Registration</b></span>
+<span>
+<a href="index.html" style="color:white; font-weight:bold; text-decoration:none;">Home</a> &nbsp;
+<a href="planner.html" style="color:white; font-weight:bold; text-decoration:none;">Planner</a> &nbsp;
+<a href="register.html" style="color:white; font-weight:bold; text-decoration:none;">Register</a>
+</span>
 </div>
-
 <div style="max-width:900px; margin:auto; padding:15px;">
 <h1 style="color:#0B4F3A; font-weight:bold; text-align:center;">Truck Planner</h1>
-
 <div style="display:flex; gap:8px; flex-wrap:wrap;">
 <input id="search" placeholder="Search truck..." style="flex:2; padding:12px; border:2px solid #A8E6C5; border-radius:12px; font-weight:bold;">
 <select id="catFilter" style="flex:1; padding:12px; border:2px solid #A8E6C5; border-radius:12px; font-weight:bold;">
@@ -31,9 +33,7 @@
 <button id="restoreBtn" style="padding:12px 20px; background:white; color:#0B4F3A; font-weight:bold; border:2px solid #0B4F3A; border-radius:25px;">Restore</button>
 <button id="clearBtn" style="padding:12px 20px; background:white; color:#0B4F3A; font-weight:bold; border:2px solid #0B4F3A; border-radius:25px;">Clear Planner</button>
 </div>
-
 <div id="list" style="display:grid; grid-template-columns:1fr 1fr; gap:15px; margin-top:20px;"></div>
-
 <div style="background:white; border:2px solid #A8E6C5; border-radius:15px; padding:20px; margin-top:20px;">
 <h2 style="color:#0B4F3A; font-weight:bold;">Your Plan</h2>
 <div id="planList"></div>
@@ -47,7 +47,6 @@
 <p id="budgetResult" style="font-weight:bold;"></p>
 </div>
 </div>
-
 <script src="data.js"></script>
 <script src="planner.js"></script>
 </body>
