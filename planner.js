@@ -1,4 +1,3 @@
-
 let selected = [];
 const R = 2;
 const discountRate = 5 + R;
@@ -30,6 +29,8 @@ function showList(list){
     img.style.width = '100%';
     img.style.height = '160px';
     img.style.objectFit = 'cover';
+    img.style.display = 'block';
+    img.onerror = function(){ img.src = 'https://picsum.photos/seed/truck' + item.id + '/800/400'; };
     const inner = document.createElement('div');
     inner.style.padding = '12px';
     const cat = document.createElement('span');
@@ -226,3 +227,6 @@ document.getElementById('clearBtn').addEventListener('click', function(){
 });
 showList(records);
 showPlan();
+
+    
+    
