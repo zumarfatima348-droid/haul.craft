@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Haul Craft Registration</title>
+</head>
+<body style="font-family:Arial; text-align:center; padding:30px;">
+<h1>Haul Craft</h1>
+<h2>Registration</h2>
+<p>Apna naam likho aur Planner kholo</p>
+<input id="name" placeholder="Apna naam" style="padding:10px; font-size:16px;">
+<br><br>
+<input id="cls" placeholder="Class" style="padding:10px; font-size:16px;">
+<br><br>
+<button onclick="go()" style="padding:12px 25px; font-size:16px; background:pink; border:none; border-radius:8px;">Register Karo</button>
+<script>
+function go(){
+  var n=document.getElementById('name').value;
+  var c=document.getElementById('cls').value;
+  if(n==''){ alert('Naam likho pehle'); return; }
+  localStorage.setItem('name',n);
+  localStorage.setItem('cls',c);
+  window.location.href='planner.html';
+}
+</script>
+</body>
+</html>
