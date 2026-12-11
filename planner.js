@@ -1,3 +1,4 @@
+
 let selected = [];
 const R = 2;
 const discountRate = 5 + R;
@@ -41,7 +42,6 @@ function showList(list){
     cat.style.fontSize = '12px';
     const h = document.createElement('h3');
     h.textContent = item.name;
-    h.style.color = '#111';
     h.style.margin = '8px 0 4px 0';
     const d = document.createElement('p');
     d.textContent = item.description;
@@ -122,7 +122,7 @@ function filterList(){
 
 function addItem(id){
   try{
-    if(!id) throw 'ID nahi hai';
+    if(!id) throw 'ID is missing';
     const item = records.find(function(r){ return r.id == id; });
     let found = null;
     let i = 0;
@@ -131,7 +131,7 @@ function addItem(id){
       i++;
     }
     if(found){
-      if(found.qty < getLimit(item)){ found.qty++; } else { alert('Max ' + getLimit(item) + ' hai'); }
+      if(found.qty < getLimit(item)){ found.qty++; } else { alert('Max ' + getLimit(item)); }
     } else {
       selected.push({id:item.id, name:item.name, price:item.price, qty:1});
     }
@@ -195,7 +195,11 @@ function checkBudget(){
   const val = document.getElementById('budget').value;
   const msg = document.getElementById('budgetResult');
   const total = calculate().total;
-  if(val.trim() == '' || isNaN(val) || Number(val) < 0){
+  if(val.trim() == ''){
+    msg.textContent = '';
+    return;
+  }
+  if(isNaN(val) || Number(val) < 0){
     msg.textContent = 'Budget sahi likho';
     msg.style.color = 'red';
     return;
@@ -222,4 +226,3 @@ document.getElementById('clearBtn').addEventListener('click', function(){
 });
 showList(records);
 showPlan();
-    
