@@ -9,53 +9,45 @@
 <b style="color:#C2410C; font-size:20px; font-weight:bold;">Home &nbsp;&nbsp;&nbsp; Planner &nbsp;&nbsp;&nbsp; Registration</b>
 </div>
 
-<div style="max-width:600px; margin:20px auto; padding:10px;">
+<div style="max-width:650px; margin:20px auto; padding:10px;">
 <h1 style="color:#C2410C; font-weight:bold; text-align:center;">🚚 Truck Planner</h1>
 <p style="color:#C2410C; font-weight:bold; text-align:center;">Plan your move, box by box.</p>
 
 <div style="background:#FFF7ED; border:3px solid #FDBA74; border-radius:20px; padding:20px;">
-<h2 style="color:#C2410C; font-weight:bold;">Boxes</h2>
+<h2 style="color:#C2410C; font-weight:bold;">Search</h2>
+<input id="search" placeholder="Search by name..." style="width:100%; padding:12px; font-weight:bold; border:2px solid #FDBA74; border-radius:12px; background:#FFEDD5; box-sizing:border-box;"><br><br>
+
+<label style="font-weight:bold; color:#C2410C;">Category:</label><br>
+<select id="catFilter" style="width:100%; padding:12px; font-weight:bold; border:2px solid #FDBA74; border-radius:12px; background:#FFEDD5; box-sizing:border-box;">
+<option value="">All</option>
+<option>Truck</option>
+<option>Boxes</option>
+<option>Service</option>
+</select><br><br>
+
+<button id="restoreBtn" style="width:100%; padding:12px; background:#0B4F3A; color:white; font-weight:bold; border:none; border-radius:12px;">Restore Full List</button>
+
+<h2 style="color:#C2410C; font-weight:bold;">Available Items</h2>
 <div id="list"></div>
 
-<button onclick="addBox()" style="width:100%; padding:15px; background:#EA580C; color:white; font-weight:bold; border:none; border-radius:12px; font-size:18px; margin-top:15px;">+ Add Box</button>
-<button onclick="addTemplate()" style="width:100%; padding:15px; background:#0B4F3A; color:white; font-weight:bold; border:none; border-radius:12px; font-size:18px; margin-top:10px;">Add Box From Template</button>
+<h2 style="color:#C2410C; font-weight:bold;">Your Plan</h2>
+<div id="planList"></div>
 
-<p style="font-weight:bold; color:#C2410C;">Total Boxes: <span id="total">0</span></p>
-<p style="font-weight:bold; color:#C2410C;">Total Rooms: <span id="rooms">0</span></p>
+<p id="subtotal" style="font-weight:bold; color:#C2410C;">Subtotal: PKR 0.00</p>
+<p id="discount" style="font-weight:bold; color:#C2410C;">Discount: PKR 0.00</p>
+<p id="charge" style="font-weight:bold; color:#C2410C;">Service Charge: PKR 0.00</p>
+<p id="total" style="font-weight:bold; color:#C2410C; font-size:18px;">Final Total: PKR 0.00</p>
+<p id="countItems" style="font-weight:bold; color:#C2410C;">Distinct Items: 0</p>
+
+<label style="font-weight:bold; color:#C2410C;">Your Budget:</label><br>
+<input id="budget" placeholder="Enter budget" style="width:100%; padding:12px; font-weight:bold; border:2px solid #FDBA74; border-radius:12px; background:#FFEDD5; box-sizing:border-box;"><br>
+<p id="budgetResult" style="font-weight:bold;"></p>
+
+<button id="clearBtn" style="width:100%; padding:15px; background:#EA580C; color:white; font-weight:bold; border:none; border-radius:12px; font-size:16px;">Clear Plan</button>
 </div>
 </div>
 
-<script>
-var boxes=[
-{name:'Bedroom Boxes',count:0},
-{name:'Kitchen Boxes',count:0},
-{name:'Living Room Boxes',count:0},
-{name:'Office Boxes',count:0}
-];
-function show(){
-var h='';
-boxes.forEach(function(b,i){
-h+='<div style="background:#FFEDD5; border:2px solid #FDBA74; border-radius:12px; padding:12px; margin:10px 0; display:flex; justify-content:space-between; align-items:center;">';
-h+='<b style="color:#C2410C;">'+b.name+'</b>';
-h+='<span><button onclick="minus('+i+')" style="background:#EA580C; color:white; font-weight:bold; border:none; border-radius:50%; width:35px; height:35px; font-size:18px;">-</button> <b style="color:#C2410C; font-size:18px;">'+b.count+'</b> <button onclick="plus('+i+')" style="background:#EA580C; color:white; font-weight:bold; border:none; border-radius:50%; width:35px; height:35px; font-size:18px;">+</button></span>';
-h+='</div>';
-});
-document.getElementById('list').innerHTML=h;
-var t=0;
-boxes.forEach(function(b){t+=b.count;});
-document.getElementById('total').textContent=t;
-document.getElementById('rooms').textContent=boxes.length;
-}
-function plus(i){boxes[i].count++; show();}
-function minus(i){if(boxes[i].count>0) boxes[i].count--; show();}
-function addBox(){
-var n=prompt('Box ka naam likho');
-if(n){boxes.push({name:n,count:0}); show();}
-}
-function addTemplate(){
-boxes.push({name:'New Room Boxes',count:0}); show();
-}
-show();
-</script>
+<script src="data.js"></script>
+<script src="planner.js"></script>
 </body>
 </html>
