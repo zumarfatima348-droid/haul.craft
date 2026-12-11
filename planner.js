@@ -1,62 +1,188 @@
-let plan = [];
-function showList(){
-  let s = document.getElementById("search").value.toLowerCase();
-  let f = document.getElementById("filter").value;
-  let list = document.getElementById("list");
-  list.innerHTML = "";
-  let filtered = courses.filter(function(c){
-    return c.name.toLowerCase().includes(s) && (f === "" || c.category === f);
-  });
-  if(filtered.length === 0){ list.innerHTML = "<p>No courses found.</p>"; return; }
-  filtered.forEach(function(c){
-    let d = document.createElement("div");
-    d.className = "course-card";
-    d.innerHTML = "<h3>" + c.name + "</h3><p>" + c.description + "</p><p>PKR " + c.fee + " | " + c.duration + " Weeks | " + c.mode + "</p><button onclick=\"addPlan(" + c.id + ")\">Add</button>";
-    list.appendChild(d);
-  });
+let selected = [];
+const R = 2;
+const discountRate = 5 + R;
+const serviceCharge = 100 + (20 * R);
+const maxLimit = 2 + R;
+
+function getLimit(item){
+  return Math.min(item.capacity, maxLimit);
 }
-function addPlan(id){
-  let item = plan.find(function(p){ return p.id === id; });
-  if(item){
-    if(item.qty < 4){ item.qty++; } else { alert("Max quantity is 4"); return; }
-  } else {
-    let course = courses.find(function(c){ return c.id === id; });
-    plan.push({id: course.id, name: course.name, fee: course.fee, qty: 1});
+
+function showList(list){
+  const box = document.getElementById('list');
+  box.textContent = '';
+  if(list.length == 0){
+    const p = document.createElement('p');
+    p.textContent = 'No item found. Kuch nahi mila.';
+    p.style.color = '#C2410C';
+    p.style.fontWeight = 'bold';
+    box.appendChild(p);
+    return;
+  }
+  for(let i=0; i<list.length; i++){
+    const item = list[i];
+    const div = document.createElement('div');
+    div.style.background = '#FFEDD5';
+    div.style.border = '2px solid #FDBA74';
+    div.style.borderRadius = '12px';
+    div.style.padding = '12px';
+    div.style.margin = '10px 0';
+    const h = document.createElement('b');
+    h.textContent = item.name + ' - PKR ' + item.price;
+    h.style.color = '#C2410C';
+    const d = document.createElement('p');
+    d.textContent = item.description + ' | Category: ' + item.category;
+    d.style.fontWeight = 'bold';
+    d.style.color = '#C2410C';
+    const btn = document.createElement('button');
+    btn.textContent = '+ Add';
+    btn.style.background = '#EA580C';
+    btn.style.color = 'white';
+    btn.style.fontWeight = 'bold';
+    btn.style.border = 'none';
+    btn.style.borderRadius = '8px';
+    btn.style.padding = '8px 15px';
+    btn.onclick = function(){ addItem(item.id); };
+    div.appendChild(h);
+    div.appendChild(document.createElement('br'));
+    div.appendChild(d);
+    div.appendChild(btn);
+    box.appendChild(div);
+  }
+}
+
+function filterList(){
+  const q = document.getElementById('search').value.trim().toLowerCase();
+  const cat = document.getElementById('catFilter').value;
+  let result = records.filter(function(r){
+    return r.name.toLowerCase().includes(q) && (cat == '' || r.category == cat);
+  });
+  showList(result);
+}
+
+function addItem(id){
+  try{
+    if(!id) throw 'ID nahi hai';
+    const item = records.find(function(r){ return r.id == id; });
+    let found = null;
+    let i = 0;
+    while(i < selected.length){
+      if(selected[i].id == id){ found = selected[i]; break; }
+      i++;
+    }
+    if(found){
+      if(found.qty < getLimit(item)){ found.qty++; }
+      else { alert('Zyada se zyada ' + getLimit(item) + ' le sakte ho'); }
+    } else {
+      selected.push({id:item.id, name:item.name, price:item.price, qty:1});
+    }
+    showPlan();
+  }catch(e){
+    alert('Error: ' + e);
+  }
+}
+
+function changeQty(id, delta){
+  const s = selected.find(function(x){ return x.id == id; });
+  const item = records.find(function(r){ return r.id == id; });
+  if(!s) return;
+  s.qty = s.qty + delta;
+  if(s.qty > getLimit(item)) s.qty = getLimit(item);
+  if(s.qty <= 0){
+    selected = selected.filter(function(x){ return x.id != id; });
   }
   showPlan();
 }
-function showPlan(){
-  let planDiv = document.getElementById("plan");
-  let out = document.getElementById("out");
-  if(plan.length === 0){ planDiv.innerHTML = "Nothing selected yet"; out.innerHTML = ""; return; }
-  let subtotal = 0; let totalQty = 0; let html = "";
-  plan.forEach(function(p){
-    let line = p.fee * p.qty; subtotal += line; totalQty += p.qty;
-    html += "<p>" + p.name + " x " + p.qty + " = PKR " + line + " <button onclick=\"changeQty(" + p.id + ",1)\">+</button> <button onclick=\"changeQty(" + p.id + ",-1)\">-</button> <button onclick=\"removeItem(" + p.id + ")\">Remove</button></p>";
-  });
-  let discount = totalQty >= 3 ? subtotal * 0.07 : 0;
-  let total = subtotal - discount + 140;
-  planDiv.innerHTML = html;
-  out.innerHTML = "<p>Items: " + totalQty + " | Subtotal: PKR " + subtotal + "</p><p>Discount (7%): PKR " + discount.toFixed(2) + "</p><p>Service: PKR 140</p><h3>Total: PKR " + total.toFixed(2) + "</h3>";
-  window.currentTotal = total;
-}
-function changeQty(id, ch){
-  let item = plan.find(function(p){ return p.id === id; });
-  item.qty += ch;
-  if(item.qty > 4){ item.qty = 4; alert("Max quantity is 4"); }
-  if(item.qty <= 0){ plan = plan.filter(function(p){ return p.id !== id; }); }
+
+function removeItem(id){
+  selected = selected.filter(function(x){ return x.id != id; });
   showPlan();
 }
-function removeItem(id){ plan = plan.filter(function(p){ return p.id !== id; }); showPlan(); }
-function clearPlan(){ plan = []; showPlan(); document.getElementById("budgetMsg").textContent = ""; }
-function checkBudget(){
-  let budget = Number(document.getElementById("budget").value);
-  let msg = document.getElementById("budgetMsg");
-  if(!budget){ msg.textContent = "Please enter budget first."; return; }
-  if(!window.currentTotal){ msg.textContent = "Please add a course first."; return; }
-  if(window.currentTotal <= budget){ msg.textContent = "Within budget. Total: " + window.currentTotal.toFixed(2); }
-  else { msg.textContent = "Over budget by PKR " + (window.currentTotal - budget).toFixed(2); }
+
+function calculate(){
+  let subtotal = 0;
+  for(let i=0; i<selected.length; i++){
+    subtotal = subtotal + selected[i].price * selected[i].qty;
+  }
+  let discount = 0;
+  if(selected.length >= 3){
+    discount = subtotal * discountRate / 100;
+  }
+  let charge = 0;
+  if(selected.length > 0){ charge = serviceCharge; }
+  let total = subtotal - discount + charge;
+  if(selected.length == 0){
+    subtotal = 0; discount = 0; charge = 0; total = 0;
+  }
+  return {subtotal:subtotal, discount:discount, charge:charge, total:total};
 }
-document.getElementById("search").addEventListener("input", showList);
-document.getElementById("filter").addEventListener("change", showList);
-showList();
+
+function showPlan(){
+  const box = document.getElementById('planList');
+  box.textContent = '';
+  selected.forEach(function(s){
+    const div = document.createElement('div');
+    div.style.fontWeight = 'bold';
+    div.style.color = '#C2410C';
+    div.textContent = s.name + ' x ' + s.qty + ' = PKR ' + (s.price * s.qty);
+    const b1 = document.createElement('button');
+    b1.textContent = '-';
+    b1.onclick = function(){ changeQty(s.id, -1); };
+    const b2 = document.createElement('button');
+    b2.textContent = '+';
+    b2.onclick = function(){ changeQty(s.id, 1); };
+    const b3 = document.createElement('button');
+    b3.textContent = 'Remove';
+    b3.onclick = function(){ removeItem(s.id); };
+    div.appendChild(document.createElement('br'));
+    div.appendChild(b1);
+    div.appendChild(b2);
+    div.appendChild(b3);
+    box.appendChild(div);
+  });
+  const c = calculate();
+  document.getElementById('subtotal').textContent = 'Subtotal: PKR ' + c.subtotal.toFixed(2);
+  document.getElementById('discount').textContent = 'Discount: PKR ' + c.discount.toFixed(2);
+  document.getElementById('charge').textContent = 'Service Charge: PKR ' + c.charge.toFixed(2);
+  document.getElementById('total').textContent = 'Final Total: PKR ' + c.total.toFixed(2);
+  document.getElementById('countItems').textContent = 'Distinct Items: ' + selected.length;
+  checkBudget();
+}
+
+function checkBudget(){
+  const val = document.getElementById('budget').value;
+  const msg = document.getElementById('budgetResult');
+  const total = calculate().total;
+  if(val.trim() == '' || isNaN(val) || Number(val) < 0){
+    msg.textContent = 'Budget sahi likho';
+    msg.style.color = 'red';
+    return;
+  }
+  const budget = Number(val);
+  if(total < budget){
+    msg.textContent = 'Within Budget! Remaining: PKR ' + (budget - total).toFixed(2);
+    msg.style.color = 'green';
+    msg.classList.add('ok');
+  } else if(total == budget){
+    msg.textContent = 'Exactly On Budget!';
+    msg.style.color = 'green';
+  } else {
+    msg.textContent = 'Over Budget! Exceeded: PKR ' + (total - budget).toFixed(2);
+    msg.style.color = 'red';
+  }
+}
+
+document.getElementById('search').addEventListener('input', filterList);
+document.getElementById('catFilter').addEventListener('change', filterList);
+document.getElementById('budget').addEventListener('input', checkBudget);
+document.getElementById('restoreBtn').addEventListener('click', function(){
+  document.getElementById('search').value = '';
+  document.getElementById('catFilter').value = '';
+  showList(records);
+});
+document.getElementById('clearBtn').addEventListener('click', function(){
+  const ok = confirm('Pakka clear karna hai?');
+  if(ok){ selected = []; showPlan(); }
+});
+showList(records);
+showPlan();
