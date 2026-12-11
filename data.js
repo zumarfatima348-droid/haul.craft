@@ -1,10 +1,10 @@
-const courses = [
-{id:1,name:"Dispatching Basics",category:"Training",mode:"Online",duration:2,fee:5000,price:5000,description:"Industry overview and terminology.",topics:["Overview"]},
-{id:2,name:"Load Booking",category:"Training",mode:"Online",duration:3,fee:8000,price:8000,description:"Load boards and rate basics.",topics:["Load Boards"]},
-{id:3,name:"Freight Operations",category:"Planning",mode:"Hybrid",duration:4,fee:12000,price:12000,description:"Routes and documentation.",topics:["Routes"]},
-{id:4,name:"Complete Introduction",category:"Training",mode:"Hybrid",duration:6,fee:18000,price:18000,description:"Complete beginner topics.",topics:["All"]},
-{id:5,name:"Route Planning",category:"Planning",mode:"On-site",duration:3,fee:10000,price:10000,description:"Plan pickup and delivery routes.",topics:["Routes"]},
-{id:6,name:"Broker Communication",category:"Communication",mode:"Online",duration:4,fee:15000,price:15000,description:"Talk to brokers and negotiate rates.",topics:["Brokers"]},
-{id:7,name:"Freight Documentation",category:"Planning",mode:"On-site",duration:2,fee:9000,price:9000,description:"Paperwork and records.",topics:["Paperwork"]},
-{id:8,name:"Advanced Dispatching",category:"Communication",mode:"Hybrid",duration:6,fee:22000,price:22000,description:"Advanced workflow.",topics:["Advanced"]}
+const records = [
+  {id:1, name:"Bedroom Boxes", category:"Boxes", price:800, capacity:6, description:"Bedroom ke liye boxes"},
+  {id:2, name:"Kitchen Boxes", category:"Boxes", price:800, capacity:6, description:"Kitchen ke liye boxes"},
+  {id:3, name:"Living Room Boxes", category:"Boxes", price:1000, capacity:5, description:"Living room ke liye boxes"},
+  {id:4, name:"Office Boxes", category:"Boxes", price:1000, capacity:5, description:"Office ke liye boxes"},
+  {id:5, name:"Small Truck", category:"Truck", price:5000, capacity:3, description:"Small truck"},
+  {id:6, name:"Large Truck", category:"Truck", price:10000, capacity:2, description:"Large truck"},
+  {id:7, name:"Packing Service", category:"Service", price:2000, capacity:5, description:"Packing service"},
+  {id:8, name:"Loading Service", category:"Service", price:1500, capacity:5, description:"Loading service"}
 ];
